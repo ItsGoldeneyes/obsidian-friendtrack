@@ -1,38 +1,26 @@
-import { App, PluginSettingTab, Setting } from 'obsidian';
-import MyPlugin from './main';
+import { FriendsTrackerSettings } from './types';
+import {
+	DEFAULT_CALENDAR_WINDOW_DAYS,
+	DEFAULT_RELATIONSHIP_THRESHOLDS,
+	DEFAULT_THRESHOLD_DAYS,
+} from './utils/constants';
 
-export interface MyPluginSettings {
-	mySetting: string;
-}
-
-export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default',
+export const DEFAULT_SETTINGS: FriendsTrackerSettings = {
+	relationshipThresholds: { ...DEFAULT_RELATIONSHIP_THRESHOLDS },
+	defaultThresholdDays: DEFAULT_THRESHOLD_DAYS,
+	defaultCalendarWindowDays: DEFAULT_CALENDAR_WINDOW_DAYS,
 };
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+/** Single source of truth for resolving a relationship level to its overdue threshold. */
+export function getThresholdForLevel(
+	settings: FriendsTrackerSettings,
+	level: string | undefined,
+): number {
+	if (level === undefined) return settings.defaultThresholdDays;
+	return settings.relationshipThresholds[level] ?? settings.defaultThresholdDays;
+}
 
-	constructor(app: App, plugin: MyPlugin) {
-		super(app, plugin);
-		this.plugin = plugin;
-	}
-
-	display(): void {
-		const { containerEl } = this;
-
-		containerEl.empty();
-
-		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc("It's a secret")
-			.addText((text) =>
-				text
-					.setPlaceholder('Enter your secret')
-					.setValue(this.plugin.settings.mySetting)
-					.onChange(async (value) => {
-						this.plugin.settings.mySetting = value;
-						await this.plugin.saveSettings();
-					}),
-			);
-	}
+export function isLevelMapped(settings: FriendsTrackerSettings, level: string | undefined): boolean {
+	if (level === undefined) return false;
+	return settings.relationshipThresholds[level] !== undefined;
 }

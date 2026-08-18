@@ -1,8 +1,89 @@
-/*
+.friends-calendar-toolbar {
+	display: flex;
+	gap: 1em;
+	align-items: center;
+	margin-bottom: 0.75em;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.friends-calendar-toolbar input[type='number'] {
+	width: 4.5em;
+}
 
-If your plugin does not need CSS, delete this file.
+.friends-calendar-grid {
+	border-collapse: collapse;
+	width: 100%;
+}
 
-*/
+.friends-calendar-grid th,
+.friends-calendar-grid td {
+	border: 1px solid var(--background-modifier-border);
+	padding: 2px 6px;
+	text-align: center;
+}
+
+.friends-calendar-corner,
+.friends-calendar-name {
+	position: sticky;
+	left: 0;
+	background: var(--background-primary);
+	text-align: left;
+	white-space: nowrap;
+}
+
+.friends-calendar-name a {
+	color: var(--text-normal);
+	text-decoration: none;
+}
+
+.friends-calendar-name a:hover {
+	color: var(--interactive-accent);
+	text-decoration: underline;
+}
+
+.friends-calendar-date-header {
+	color: var(--text-muted);
+	font-size: 0.85em;
+}
+
+.friends-calendar-cell {
+	min-width: 1.6em;
+}
+
+.friends-calendar-cell--hit {
+	background: var(--interactive-accent);
+}
+
+.friends-calendar-empty {
+	color: var(--text-muted);
+}
+
+.friends-overdue-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.friends-overdue-item {
+	padding: 0.5em 0.25em;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.friends-overdue-item--severe .friends-overdue-name {
+	color: var(--text-error);
+}
+
+.friends-overdue-name {
+	font-weight: 600;
+	color: var(--text-normal);
+	text-decoration: none;
+}
+
+.friends-overdue-name:hover {
+	text-decoration: underline;
+}
+
+.friends-overdue-level,
+.friends-overdue-detail {
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
